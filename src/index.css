@@ -9,6 +9,7 @@
 :root {
   --bg: #F5F5F5; 
   --bg-light: #F5F5F5; 
+  --bg-dark: #15151D;
   --text: #15151D;
   --red-color: #D94B4E;
   --header-bg: #131921;
@@ -17,7 +18,9 @@
   --img-bg: #EEEEEE;
   --orange-custom: #FF6200;
   --yellow-custom: #FFD814;
+  --yellow-hover: #FFCE12;
   --orange-btns-bg: #FFA41C;
+  --orange-btns-bg-hover: #eb9515;
   --font-main: 'Roboto', sans-serif;
 }
 
@@ -31,3 +34,8 @@ body {
   font-family: var(--font-main);
   background-color: var(--bg);
 }
+
+/* a {
+  color: inherit;
+  text-decoration: none;
+} */

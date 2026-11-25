@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Counter from '../Counter/Counter.jsx';
 import styles from "./Card.module.css";
 
 export default function Card({ pokemonName = 'pikachu', handleClick }) {
@@ -25,9 +26,12 @@ export default function Card({ pokemonName = 'pikachu', handleClick }) {
     }, [pokemonName]);
 
     return (
-        <button className={styles.card} data-card-index="0" onClick={handleClick}>
+        <div className={styles.card} data-card-index="0" onClick={handleClick}>
             <img src={imgSrc} alt={pokemonName} />
-            <h3>{pokemonName.charAt(0).toUpperCase() + pokemonName.slice(1)}</h3>
-        </button>
+            <h3 className={styles["item-name"]}>{pokemonName.charAt(0).toUpperCase() + pokemonName.slice(1)}</h3>
+            <h3 className={styles.quantity}>Quantity:</h3>
+            <Counter />
+            <button className={styles["btn-add-to-cart"]}>Add to Cart</button>
+        </div>
     );
 }

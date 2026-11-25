@@ -1,0 +1,36 @@
+.counter-container {
+    display: inline-flex;
+    justify-content: center;
+    /* align-self: flex-start; */
+}
+
+.counter-container > h2 {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+    height: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+}
+
+.btn-counter {
+    background-color: var(--orange-btns-bg);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    border: 1px solid var(--text);
+    width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-counter:hover {
+    cursor: pointer;
+    background-color: var(--orange-btns-bg-hover);
+}

@@ -1,0 +1,19 @@
+.home-page-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 64px;
+    padding: 32px 0;
+}
+
+/* .home-page-container > * {
+    outline: 1px solid orange;
+} */
+
+.home-page-container > h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+}

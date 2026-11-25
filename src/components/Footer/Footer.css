@@ -5,13 +5,13 @@ footer {
   background-color: var(--footer-bg);
   color: var(--bg);
   gap: 16px;
-  padding: 28px 0;
+  padding: 20px 0 28px;
 }
 
 footer > * {
   margin: 0;
   display: flex;
-  gap: 16px;
+  gap: 8px;
 }   
 
 footer p {
@@ -28,7 +28,7 @@ footer a {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 8px 6px;
+  padding: 8px;
 }
 
 footer a:hover {

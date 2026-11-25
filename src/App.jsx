@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from "react-router";
 import './App.css';
 
 import Header from './components/Header/Header.jsx';
@@ -8,6 +9,7 @@ import Footer from './components/Footer/Footer.jsx';
 
 function App() {
   const [themeMode, setThemeMode] = useState('light');
+  const [pageDisplayed, setPageDisplayed] = useState('home');
 
   function toggleTheme() {
     const newTheme = themeMode === 'light' ? 'dark' : 'light';
