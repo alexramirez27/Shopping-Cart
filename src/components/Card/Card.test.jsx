@@ -1,0 +1,80 @@
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import Card from "./Card.jsx";
+
+const product = {
+  title: "Test Backpack",
+  image: "https://example.com/backpack.png",
+};
+
+function mockFetchSuccess() {
+  vi.spyOn(globalThis, "fetch").mockResolvedValue({
+    ok: true,
+    json: async () => product,
+  });
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("Card", () => {
+  it("shows a loading message before the product arrives", async () => {
+    mockFetchSuccess();
+    render(<Card id={1} addToCart={vi.fn()} />);
+
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    await screen.findByRole("heading", { name: "Test Backpack" });
+  });
+
+  it("fetches the product by id and displays it", async () => {
+    mockFetchSuccess();
+    render(<Card id={1} addToCart={vi.fn()} />);
+
+    expect(await screen.findByRole("heading", { name: "Test Backpack" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Test Backpack" })).toHaveAttribute("src", product.image);
+    expect(fetch).toHaveBeenCalledWith("https://fakestoreapi.com/products/1");
+  });
+
+  it("shows an error message when the response is not ok", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: false });
+    render(<Card id={1} addToCart={vi.fn()} />);
+
+    expect(await screen.findByText("A network error was encountered")).toBeInTheDocument();
+  });
+
+  it("shows an error message when the request fails", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Network down"));
+    render(<Card id={1} addToCart={vi.fn()} />);
+
+    expect(await screen.findByText("A network error was encountered")).toBeInTheDocument();
+  });
+
+  it("adds the chosen quantity to the cart and resets the counter", async () => {
+    mockFetchSuccess();
+    const user = userEvent.setup();
+    const addToCart = vi.fn();
+    render(<Card id={1} addToCart={addToCart} />);
+
+    await screen.findByRole("heading", { name: "Test Backpack" });
+    const increase = screen.getByRole("button", { name: "Increase quantity" });
+    await user.click(increase);
+    await user.click(increase);
+    await user.click(screen.getByRole("button", { name: "Add to Cart" }));
+
+    expect(addToCart).toHaveBeenCalledWith(1, "Test Backpack", product.image, 3);
+    expect(screen.getByText("1")).toBeInTheDocument();
+  });
+
+  it("does not let the quantity go below 1", async () => {
+    mockFetchSuccess();
+    const user = userEvent.setup();
+    render(<Card id={1} addToCart={vi.fn()} />);
+
+    await screen.findByRole("heading", { name: "Test Backpack" });
+    await user.click(screen.getByRole("button", { name: "Decrease quantity" }));
+
+    expect(screen.getByText("1")).toBeInTheDocument();
+  });
+});

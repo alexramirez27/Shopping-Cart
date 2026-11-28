@@ -9,10 +9,10 @@ import CartPage from '../CartPage/CartPage.jsx';
 
 import "./Main.css";
 
-export default function Main() { 
+export default function Main({ cart, addToCart, removeFromCart, updateQuantity }) { 
     return (
         <main>
-            <Outlet />
+            <Outlet context={{ cart, addToCart, removeFromCart, updateQuantity }} />
         </main>
     );
 }

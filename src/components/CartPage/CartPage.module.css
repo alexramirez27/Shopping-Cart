@@ -1,0 +1,14 @@
+.cart-page-container {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+}
+
+.cart-page-container > hr {
+    width: 100%;
+    border: none;
+    background-color: var(--hr-custom);
+    height: 2px;
+    margin: 0;
+}

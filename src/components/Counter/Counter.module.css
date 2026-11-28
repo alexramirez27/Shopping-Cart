@@ -1,7 +1,9 @@
 .counter-container {
     display: inline-flex;
     justify-content: center;
-    /* align-self: flex-start; */
+    align-self: flex-start;
+    outline: 2px solid var(--yellow-custom);
+    border-radius: 12px;
 }
 
 .counter-container > h2 {
@@ -9,8 +11,6 @@
     font-size: 1rem;
     font-weight: 700;
     margin: 0;
-    border-top: 1px solid var(--text);
-    border-bottom: 1px solid var(--text);
     height: 100%;
     display: inline-flex;
     justify-content: center;
@@ -19,12 +19,12 @@
 }
 
 .btn-counter {
-    background-color: var(--orange-btns-bg);
+    background-color: var(--bg);
     color: var(--text);
     font-size: 1rem;
     font-weight: 700;
-    border: 1px solid var(--text);
-    width: 20px;
+    border: none;
+    width: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -32,5 +32,4 @@
 
 .btn-counter:hover {
     cursor: pointer;
-    background-color: var(--orange-btns-bg-hover);
 }

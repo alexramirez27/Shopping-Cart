@@ -1,0 +1,69 @@
+.item {
+    display: inline-flex;
+    gap: 16px;
+    padding: 20px;
+}
+
+.item > img {
+    height: 192px;
+    width: 176px;
+}
+
+.item > img:hover {
+    cursor: pointer;
+}
+
+.right-side {
+    width: 352px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.right-side > h2 {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1.75rem;
+    color: var(--text);
+}
+
+.counter-and-delete {
+    display: flex;
+    gap: 16px;
+}
+
+.counter-and-delete > button {
+    color: var(--blue-text);
+    background-color: var(--bg);
+    border: none;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.counter-and-delete > button:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .item {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .right-side {
+        justify-content: flex-start;
+    }
+
+    .item > img {
+        height: 92px;
+        width: 84px;
+    }
+
+    .right-side {
+        width: 172px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}

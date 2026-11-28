@@ -26,19 +26,3 @@ main {
     flex-direction: column;
     justify-content: center;
 }
-
-/* Mobile */
-@media (max-width: 600px) {
-    .info-and-scores h3 {
-        font-size: 1rem;
-    }
-
-    .scores {
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    main {
-        padding: 0 16px 16px;
-    }
-}
