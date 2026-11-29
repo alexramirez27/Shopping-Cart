@@ -64,7 +64,7 @@ describe("Card", () => {
     await user.click(screen.getByRole("button", { name: "Add to Cart" }));
 
     expect(addToCart).toHaveBeenCalledWith(1, "Test Backpack", product.image, 3);
-    expect(screen.getByText("1")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Quantity" })).toHaveValue("1");
   });
 
   it("does not let the quantity go below 1", async () => {
@@ -75,6 +75,20 @@ describe("Card", () => {
     await screen.findByRole("heading", { name: "Test Backpack" });
     await user.click(screen.getByRole("button", { name: "Decrease quantity" }));
 
-    expect(screen.getByText("1")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Quantity" })).toHaveValue("1");
+  });
+
+  it("clamps a typed quantity to the space left in the cart", async () => {
+    mockFetchSuccess();
+    const user = userEvent.setup();
+    render(<Card id={1} addToCart={vi.fn()} numItems={1} />);
+
+    await screen.findByRole("heading", { name: "Test Backpack" });
+    const input = screen.getByRole("textbox", { name: "Quantity" });
+    await user.clear(input);
+    await user.type(input, "1082");
+    await user.tab();
+
+    expect(input).toHaveValue("98");
   });
 });

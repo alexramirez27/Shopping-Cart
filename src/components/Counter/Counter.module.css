@@ -6,8 +6,9 @@
     border-radius: 12px;
 }
 
-.counter-container > h2 {
+.counter-container > input {
     color: var(--text);
+    background-color: var(--bg);
     font-size: 1rem;
     font-weight: 700;
     margin: 0;
@@ -15,7 +16,9 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
     width: 32px;
+    border: none;
 }
 
 .btn-counter {

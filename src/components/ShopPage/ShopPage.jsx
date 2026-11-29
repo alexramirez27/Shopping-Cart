@@ -4,7 +4,7 @@ import Card from "../Card/Card.jsx";
 import styles from './ShopPage.module.css';
 
 export default function ShopPage() {
-    const { addToCart } = useOutletContext();
+    const { addToCart, numItems } = useOutletContext();
 
     const productIds = [
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 
@@ -20,6 +20,7 @@ export default function ShopPage() {
                             key={productId} 
                             id={productId} 
                             addToCart={addToCart}
+                            numItems={numItems}
                         />
                     )}
                 </div>

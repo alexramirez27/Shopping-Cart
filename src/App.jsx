@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import './App.css';
-
 import Header from './components/Header/Header.jsx';
 import Nav from './components/Nav/Nav.jsx';
 import Main from './components/Main/Main.jsx';
 import Footer from './components/Footer/Footer.jsx';
+import { MAX_CART_SIZE } from './constants.js';
+import './App.css';
 
 const CART_KEY = 'shopping-cart:cart';
 const THEME_KEY = 'shopping-cart:theme';
@@ -55,13 +55,17 @@ function App() {
 
   const addToCart = (productId, productName, imgSrc, quantity) => {
     setCart((prevCart) => {
-    const isInCart = prevCart.some((item) => item.productId === productId);
+      const total = prevCart.reduce((sum, item) => sum + item.quantity, 0);
+      const allowed = Math.min(quantity, MAX_CART_SIZE - total);
+      if (allowed <= 0) return prevCart;
+
+      const isInCart = prevCart.some((item) => item.productId === productId);
       if (isInCart) {
         return prevCart.map((item) =>
-          item.productId === productId ? { ...item, quantity: item.quantity + quantity } : item
+          item.productId === productId ? { ...item, quantity: item.quantity + allowed } : item
         );
       }
-      return [...prevCart, { productId, productName, imgSrc, quantity }];
+      return [...prevCart, { productId, productName, imgSrc, quantity: allowed }];
     });
   };
 
@@ -88,6 +92,7 @@ function App() {
       />
       <Main 
         cart={cart}
+        numItems={numItems}
         addToCart={addToCart}
         removeFromCart={removeFromCart}
         updateQuantity={updateQuantity}

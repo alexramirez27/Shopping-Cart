@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Counter from '../Counter/Counter.jsx';
+import { MAX_CART_SIZE } from "../../constants.js";
 import styles from "./Card.module.css";
 
 function useImgAndName(id) {
@@ -24,12 +25,10 @@ function useImgAndName(id) {
 
                 const data = await response.json();
                 if (!ignore) {
-                    // console.log(data.image);
                     setImgSrc(data.image);
                     setProductName(data.title);
                 }
             } catch (error) {
-                // console.error(error);
                 if (!ignore) {
                     setItemError(error);
                 }
@@ -46,22 +45,21 @@ function useImgAndName(id) {
     return { imgSrc, itemError, loading, productName };
 }
 
-export default function Card({ id, addToCart }) {
+export default function Card({ id, addToCart, numItems }) {
     const { imgSrc, itemError, loading, productName } = useImgAndName(id);
-
     const [quantity, setQuantity] = useState(1);
 
+    const maxForCard = Math.max(0, MAX_CART_SIZE - numItems);
+    const cartFull = maxForCard === 0;
+    const shownQuantity = Math.min(quantity, Math.max(1, maxForCard));
+
     const decrementQuantity = () => setQuantity((q) => Math.max(1, q - 1));
-    
     const incrementQuantity = () => setQuantity((q) => Math.min(99, q + 1));
 
-    const resetQuantity = () => {
-        setQuantity(1);
-    };
-
     const handleAddToCart = () => {
-        addToCart(id, productName, imgSrc, quantity);
-        resetQuantity();
+        if (cartFull) return;
+        addToCart(id, productName, imgSrc, shownQuantity);
+        setQuantity(1);
     };
 
     return (
@@ -79,9 +77,14 @@ export default function Card({ id, addToCart }) {
                             quantity={quantity}
                             decrement={decrementQuantity}
                             increment={incrementQuantity}
+                            setQuantity={setQuantity}
+                            max={Math.max(1, maxForCard)}
+                            disabled={cartFull}
                         />
                     </div>
-                    <button className={styles["btn-add-to-cart"]} onClick={handleAddToCart}>Add to Cart</button>
+                    <button className={styles["btn-add-to-cart"]} onClick={handleAddToCart} disabled={cartFull}>
+                        {cartFull ? "Cart is Full" : "Add to Cart"}
+                    </button>
                 </>
             )}
         </div>

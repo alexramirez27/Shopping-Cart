@@ -11,20 +11,18 @@ export default function CartItem({
     addToCart,
     updateQuantity
 }) {
-    const [quantity, setQuantity] = useState(quantityArg);
+    const quantity = quantityArg;
 
     const decrementQuantity = () => {
-        if (quantity - 1 === 0) {
+        if (quantity === 1) {
             removeFromCart(id);
         } else {
             updateQuantity(id, quantity - 1);
         }
-        setQuantity((q) => Math.max(0, q - 1));
     };
-    
+
     const incrementQuantity = () => {
         addToCart(id, productName, imgSrc, 1);
-        setQuantity((q) => Math.min(99, q + 1));
     };
 
     return (
