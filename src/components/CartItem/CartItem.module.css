@@ -18,6 +18,21 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    /* outline: 1px solid orange; */
+}
+
+.right-side-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* outline: 1px solid purple; */
+}
+
+.product-price {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    color: var(--text);
 }
 
 .right-side > h2 {
@@ -32,7 +47,7 @@
     gap: 16px;
 }
 
-.counter-and-delete > button {
+.counter-and-delete > .btn-delete {
     color: var(--blue-text);
     background-color: var(--bg);
     border: none;
@@ -40,7 +55,7 @@
     cursor: pointer;
 }
 
-.counter-and-delete > button:hover {
+.counter-and-delete > .btn-delete:hover {
     text-decoration: underline;
 }
 

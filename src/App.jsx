@@ -53,11 +53,13 @@ function App() {
     setThemeMode((t) => (t === 'light' ? 'dark' : 'light'));
   };
 
-  const addToCart = (productId, productName, imgSrc, quantity) => {
+  const addToCart = (productId, productName, productPrice, imgSrc, quantity) => {
     setCart((prevCart) => {
-      const total = prevCart.reduce((sum, item) => sum + item.quantity, 0);
-      const allowed = Math.min(quantity, MAX_CART_SIZE - total);
-      if (allowed <= 0) return prevCart;
+      const totalQuantity = prevCart.reduce((sum, item) => sum + item.quantity, 0);
+      const allowed = Math.min(quantity, MAX_CART_SIZE - totalQuantity);
+      if (allowed <= 0)  {
+        return prevCart; 
+      }
 
       const isInCart = prevCart.some((item) => item.productId === productId);
       if (isInCart) {
@@ -65,7 +67,7 @@ function App() {
           item.productId === productId ? { ...item, quantity: item.quantity + allowed } : item
         );
       }
-      return [...prevCart, { productId, productName, imgSrc, quantity: allowed }];
+      return [...prevCart, { productId, productName, productPrice, imgSrc, quantity: allowed }];
     });
   };
 

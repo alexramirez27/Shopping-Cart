@@ -4,7 +4,8 @@ import styles from "./CartItem.module.css";
 
 export default function CartItem({
     id, 
-    productName, 
+    productName,
+    productPrice, 
     imgSrc, 
     quantityArg, 
     removeFromCart, 
@@ -22,7 +23,7 @@ export default function CartItem({
     };
 
     const incrementQuantity = () => {
-        addToCart(id, productName, imgSrc, 1);
+        addToCart(id, productName, productPrice, imgSrc, 1);
     };
 
     return (
@@ -30,14 +31,22 @@ export default function CartItem({
             <img src={imgSrc} alt={productName} />
             <div className={styles["right-side"]}>
                 <h2>{productName}</h2>
-                <div className={styles["counter-and-delete"]}>
-                    <Counter 
-                        quantity={quantity}
-                        decrement={decrementQuantity}
-                        increment={incrementQuantity}
-                        deletable={true}
-                    />
-                    <button onClick={() => removeFromCart(id)}>Delete</button>
+                <div className={styles["right-side-text"]}>
+                    <h2 className={styles["product-price"]}>{`$${productPrice.toFixed(2)}`}</h2>
+                    <div className={styles["counter-and-delete"]}>
+                        <Counter 
+                            quantity={quantity}
+                            decrement={decrementQuantity}
+                            increment={incrementQuantity}
+                            deletable={true}
+                        />
+                        <button 
+                            className={styles["btn-delete"]}
+                            onClick={() => removeFromCart(id)}
+                        >
+                            Delete
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

@@ -15,7 +15,9 @@ export default function Counter({
   const [draft, setDraft] = useState(null);
 
   const commit = () => {
-    if (draft === null) return;
+    if (draft === null) {
+      return; 
+    }
     const parsed = parseInt(draft, 10);
     const next = Number.isNaN(parsed) ? quantity : Math.min(max, Math.max(min, parsed));
     setQuantity(next);
@@ -25,11 +27,23 @@ export default function Counter({
   return (
     <div className={styles["counter-container"]}>
       {deletable && quantity === 1 ? (
-        <button className={styles["btn-counter"]} onClick={decrement} aria-label="Remove item" disabled={disabled}>
-          <TrashIcon width={12} height={12} />
+        <button 
+          className={styles["btn-counter"]} 
+          onClick={decrement} 
+          aria-label="Remove item" 
+          disabled={disabled}
+        >
+            <TrashIcon />
         </button>
       ) : (
-        <button className={styles["btn-counter"]} onClick={decrement} aria-label="Decrease quantity" disabled={disabled}>-</button>
+        <button 
+          className={styles["btn-counter"]} 
+          onClick={decrement} 
+          aria-label="Decrease quantity" 
+          disabled={disabled}
+        >
+            -
+        </button>
       )}
 
       {setQuantity ? (
@@ -48,7 +62,13 @@ export default function Counter({
         <span>{quantity}</span>
       )}
 
-      <button className={styles["btn-counter"]} onClick={increment} aria-label="Increase quantity" disabled={disabled}>+</button>
+      <button 
+        className={styles["btn-counter"]} 
+        onClick={increment} aria-label="Increase quantity" 
+        disabled={disabled}
+      >
+          +
+      </button>
     </div>
   );
 }

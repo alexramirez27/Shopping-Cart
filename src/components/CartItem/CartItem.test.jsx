@@ -13,6 +13,7 @@ function setup(quantity = 2) {
     <CartItem
       id={5}
       productName="Test Backpack"
+      productPrice={109.95}
       imgSrc="https://example.com/backpack.png"
       quantityArg={quantity}
       addToCart={addToCart}
@@ -35,6 +36,12 @@ describe("CartItem", () => {
     );
   });
 
+  it("displays the product price", () => {
+    setup();
+
+    expect(screen.getByRole("heading", { name: "$109.95" })).toBeInTheDocument();
+  });
+
   it("calls removeFromCart with the id when Delete is clicked", async () => {
     const { user, removeFromCart } = setup();
 
@@ -48,7 +55,13 @@ describe("CartItem", () => {
 
     await user.click(screen.getByRole("button", { name: "Increase quantity" }));
 
-    expect(addToCart).toHaveBeenCalledWith(5, "Test Backpack", "https://example.com/backpack.png", 1);
+    expect(addToCart).toHaveBeenCalledWith(
+      5,
+      "Test Backpack",
+      109.95,
+      "https://example.com/backpack.png",
+      1
+    );
   });
 
   it("lowers the quantity by one when - is clicked", async () => {

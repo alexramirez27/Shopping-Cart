@@ -8,6 +8,7 @@ function useImgAndName(id) {
     const [itemError, setItemError] = useState(null);
     const [loading, setLoading] = useState(true);
     const [productName, setProductName] = useState('');
+    const [productPrice, setProductPrice] = useState(0);
 
     useEffect(() => {
         let ignore = false;
@@ -27,6 +28,7 @@ function useImgAndName(id) {
                 if (!ignore) {
                     setImgSrc(data.image);
                     setProductName(data.title);
+                    setProductPrice(data.price);
                 }
             } catch (error) {
                 if (!ignore) {
@@ -42,11 +44,11 @@ function useImgAndName(id) {
         return () => { ignore = true; };
     }, [id]);
 
-    return { imgSrc, itemError, loading, productName };
+    return { imgSrc, itemError, loading, productName, productPrice };
 }
 
 export default function Card({ id, addToCart, numItems }) {
-    const { imgSrc, itemError, loading, productName } = useImgAndName(id);
+    const { imgSrc, itemError, loading, productName, productPrice } = useImgAndName(id);
     const [quantity, setQuantity] = useState(1);
 
     const maxForCard = Math.max(0, MAX_CART_SIZE - numItems);
@@ -54,11 +56,13 @@ export default function Card({ id, addToCart, numItems }) {
     const shownQuantity = Math.min(quantity, Math.max(1, maxForCard));
 
     const decrementQuantity = () => setQuantity((q) => Math.max(1, q - 1));
-    const incrementQuantity = () => setQuantity((q) => Math.min(99, q + 1));
+    const incrementQuantity = () => setQuantity((q) => Math.min(maxForCard, q + 1));
 
     const handleAddToCart = () => {
-        if (cartFull) return;
-        addToCart(id, productName, imgSrc, shownQuantity);
+        if (cartFull) { 
+            return;
+        }
+        addToCart(id, productName, productPrice, imgSrc, shownQuantity);
         setQuantity(1);
     };
 
@@ -71,10 +75,12 @@ export default function Card({ id, addToCart, numItems }) {
             ) : (
                 <>
                     <img src={imgSrc} alt={productName} />
+                    {/* <div className={styles["card-text-content"]}> */}
                     <h3 className={styles["product-name"]}>{productName}</h3>
+                    <h2 className={styles["product-price"]}>{`$${productPrice.toFixed(2)}`}</h2>
                     <div className={styles["counter-div"]}>
                         <Counter 
-                            quantity={quantity}
+                            quantity={shownQuantity}
                             decrement={decrementQuantity}
                             increment={incrementQuantity}
                             setQuantity={setQuantity}
@@ -82,6 +88,7 @@ export default function Card({ id, addToCart, numItems }) {
                             disabled={cartFull}
                         />
                     </div>
+                    {/* </div> */}
                     <button className={styles["btn-add-to-cart"]} onClick={handleAddToCart} disabled={cartFull}>
                         {cartFull ? "Cart is Full" : "Add to Cart"}
                     </button>

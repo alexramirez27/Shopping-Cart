@@ -28,6 +28,13 @@
     color: var(--text);
 }
 
+.product-price {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    color: var(--text);
+}
+
 .btn-add-to-cart {
     background-color: var(--yellow-custom);
     color: var(--bg-dark);
@@ -41,10 +48,6 @@
 .btn-add-to-cart:hover {
     cursor: pointer;
     background-color: var(--yellow-hover);
-}
-
-.counter-container {
-    align-self: center;
 }
 
 .counter-div {
@@ -62,3 +65,10 @@
     margin: 0;
     color: var(--text);
 }
+
+/* .card-text-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    outline: 1px solid orange;
+} */
