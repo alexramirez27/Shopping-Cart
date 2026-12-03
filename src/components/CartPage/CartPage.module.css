@@ -1,5 +1,4 @@
 .cart-page {
-    /* outline: 1px solid orange; */
     display: flex;
     flex-direction: row-reverse;
     justify-content: center;
@@ -7,19 +6,15 @@
 }
 
 .checkout-container {
-    /* outline: 1px solid green; */
     display: inline-flex;
     flex-direction: column;
-    /* width: 536px; */
 }
 
 .checkout-container-internal {
-    /* outline: 1px solid blue; */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    /* width: 100%; */
     padding: 20px;
 }
 
@@ -47,7 +42,6 @@
 }
 
 .items-container {
-    /* outline: 1px solid purple; */
     display: inline-flex;
     flex-direction: column;
     align-items: center;

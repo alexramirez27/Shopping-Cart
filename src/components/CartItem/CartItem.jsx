@@ -7,13 +7,11 @@ export default function CartItem({
     productName,
     productPrice, 
     imgSrc, 
-    quantityArg, 
+    quantity, 
     removeFromCart, 
     addToCart,
     updateQuantity
 }) {
-    const quantity = quantityArg;
-
     const decrementQuantity = () => {
         if (quantity === 1) {
             removeFromCart(id);

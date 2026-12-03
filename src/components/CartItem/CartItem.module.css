@@ -18,14 +18,12 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    /* outline: 1px solid orange; */
 }
 
 .right-side-text {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    /* outline: 1px solid purple; */
 }
 
 .product-price {

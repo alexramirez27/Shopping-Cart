@@ -33,7 +33,7 @@ export default function CartPage() {
                             productName={cartItem.productName}
                             productPrice={cartItem.productPrice}
                             imgSrc={cartItem.imgSrc}
-                            quantityArg={cartItem.quantity}
+                            quantity={cartItem.quantity}
                             removeFromCart={removeFromCart}
                             addToCart={addToCart}
                             updateQuantity={updateQuantity}
